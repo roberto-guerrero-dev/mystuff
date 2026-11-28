@@ -1,0 +1,61 @@
+.navbar__wrapper {
+    --header-nav-height: 150px;
+    --item-padding: 15px;
+
+    position: fixed;
+    width: var(--nav-width);
+    height: 100dvh;
+    padding: 10px;
+}
+
+.navbar-header {
+    width: 100%;
+    height: var(--header-nav-height);
+    background: var(--bg-section);
+    border-radius: var(--radius-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.navbar-section {
+    width: 100%;
+    background: var(--bg-section);
+    border-radius: var(--radius-main);
+    padding: 10px;
+}
+
+.navbar-section ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    border-width: 1px;
+    border-color: var(--bg-secondary);
+    border-style: solid;
+    border-radius: var(--radius-main);
+}
+
+.navbar-section ul li {
+    display: grid;
+    padding: var(--item-padding);
+}
+
+.navbar-section ul li:not(:last-child) {
+    border-bottom: 1px solid var(--bg-secondary);
+}
+
+.navbar-section ul li a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 900;
+}
+
+.navbar {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+    width: 100%;
+    border-radius: 10px;
+    height: 100%;
+}
