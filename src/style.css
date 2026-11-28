@@ -57,3 +57,13 @@ body {
     align-items: center;
     
 }
+
+[data-theme="dark"] {
+    --bg-body: #111111;
+    --bg-section: #282828;
+    --text-primary: #DADBE6;
+    --text-secondary: #B8B8B8;
+    --bg-secondary: #B8B8B8;
+    --border-color: #B8B8B8;
+    color: var(--text-primary);
+}
