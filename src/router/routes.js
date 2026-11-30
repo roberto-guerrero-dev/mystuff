@@ -5,6 +5,7 @@ export const routes = [
         path: '/',
         title: 'Panel Principal | Bitácora',
         label: 'Inicio',
+        icon: '🏠',
         showInNav: true,
         view: DashBoardView
     },
@@ -12,6 +13,7 @@ export const routes = [
         path: '/habitos',
         title: 'Hábitos y Disciplina',
         label: 'Hábitos',
+        icon: '🔗',
         showInNav: true,
         view: () => {
             const div = document.createElement('div');
@@ -24,6 +26,7 @@ export const routes = [
         path: '/checkin',
         title: 'Check-in Diario',
         label: 'Check-in',
+        icon: '📌',
         showInNav: true,
         view: () => {
             const div = document.createElement('div');

@@ -45,5 +45,9 @@ export class Router {
 
         const viewElement = route.view();
         this.root.appendChild(viewElement);
+
+        window.dispatchEvent( new CustomEvent('routechange', {
+            detail: { path: currentPath }
+        }));
     }
 }

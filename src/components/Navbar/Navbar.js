@@ -5,7 +5,7 @@ export default class Navbar {
      *
      */
     constructor(container, routes = []) {
-        this.container = this.getElement(container);
+        this.container = this.getEl(container);
         this.routes = routes;
     }
 
@@ -13,8 +13,26 @@ export default class Navbar {
      * 
      * @param {HTMLElement | string} el 
      */
-    getElement(el) {
-        return el && typeof el === "string" ? document.querySelector(el) : el;
+    getEl(el) {
+        return el && typeof el === "string" ? 
+        document.querySelector(el) : el instanceof HTMLElement ? el : null;
+    }
+
+    updateActiveLink(currentPath = window.location.pathname) {
+        if (!this.container) return;
+
+        const links = this.container.querySelectorAll('[data-link]');
+
+        links.forEach(link => {
+            const isCurrent = link.getAttribute('href') === currentPath;
+
+            if (isCurrent) {
+                link.setAttribute('aria-current', 'page');
+            }
+            else {
+                link.removeAttribute('aria-current');
+            }
+        });
     }
 
     render() {
@@ -26,21 +44,28 @@ export default class Navbar {
             route => `
                 <li class="${styles["navbar-item"]}">
                     <a href="${route.path}" data-link class="${styles["navbar-link"]}">
-                        ${route.label}
+                        <span>${route.icon || '🔗'}</span>
+                        <span>${route.label}</span>
                     </a>
                 </li>
             `
         ).join("");
 
         this.container.innerHTML = `
-            <div class="${styles.navbar}">
+            <aside class="${styles.sidebar}">
                 <header class="${styles["navbar-header"]}">
                     <h3>Mi App</h3>
                 </header>
-                <section class="${styles["navbar-section"]}">
-                    <ul>${navLinks}</ul>
-                </section>
-            </div>
+                <nav class="${styles["navbar-section"]}">
+                    <ul class="${styles["navbar-list"]}">${navLinks}</ul>
+                </nav>
+            </aside>
         `;
+
+        window.addEventListener('routechange', (e) => {
+            this.updateActiveLink(e.detail.path);
+        });
+
+        this.updateActiveLink();
     }
 }

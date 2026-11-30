@@ -1,6 +1,7 @@
 .navbar__wrapper {
     --header-nav-height: 150px;
-    --item-padding: 15px;
+    --item-padding: 10px;
+    --bold: 500;
 
     position: fixed;
     width: var(--nav-width);
@@ -25,32 +26,50 @@
     padding: 10px;
 }
 
-.navbar-section ul {
+.navbar-list {
     list-style: none;
     display: flex;
     flex-direction: column;
-    border-width: 1px;
+    gap: 3px;
+    /* border-width: 1px;
     border-color: var(--bg-secondary);
     border-style: solid;
+    border-radius: var(--radius-main); */
+}
+
+/* .navbar-item {
+    display: grid;
+    gap: 15px;
+} */
+
+/* .navbar-item:not(:last-child) {
+    border-bottom: 1px solid var(--bg-secondary);
+} */
+
+.navbar-link {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+    padding: var(--item-padding);
+    font-weight: var(--bold);
+    color: var(--middle-disabled);
+}
+
+.navbar-link:hover,
+.navbar-link[aria-current="page"] {
+    background: var(--bg-body);
+    border-radius: var(--radius-main);
+    color: var(--text-primary);
+}
+
+.navbar-link.active {
+    background: var(--bg-body);
     border-radius: var(--radius-main);
 }
 
-.navbar-section ul li {
-    display: grid;
-    padding: var(--item-padding);
-}
-
-.navbar-section ul li:not(:last-child) {
-    border-bottom: 1px solid var(--bg-secondary);
-}
-
-.navbar-section ul li a {
-    text-decoration: none;
-    color: var(--text-primary);
-    font-weight: 900;
-}
-
-.navbar {
+.sidebar {
     position: relative;
     display: grid;
     grid-template-rows: auto 1fr;
