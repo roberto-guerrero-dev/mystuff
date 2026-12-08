@@ -1,0 +1,28 @@
+<section class="view checkin-view">
+    <header class="view-header">
+        <h1>Check-in Diario</h1>
+        <p data-bind="status"></p>
+    </header>
+
+    <form data-checkin-form>
+        <div>
+            <label for="checkin-mood">Estado de ánimo:</label>
+            <select id="checkin-mood" name="mood">
+                <option value="Enfocado">Enfocado</option>
+                <option value="Motivado">Motivado</option>
+                <option value="Cansado">Cansado</option>
+                <option value="Distraído">Distraído</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="checkin-note">Nota del día:</label>
+            <textarea id="checkin-note" name="note" rows="3" placeholder="¿Qué es lo más importante hoy?"></textarea>
+        </div>
+
+        <button type="submit">Guardar Check-in</button>
+        <button type="button" data-action="clear">Limpiar registro de hoy</button>
+    </form>
+
+    <a href="/" data-link>← Volver al inicio</a>
+</section>

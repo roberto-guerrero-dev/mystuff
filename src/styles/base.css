@@ -1,17 +1,3 @@
-:root {
-    --bg-body: #DADBE6;
-    --bg-section: #F7F7F7;
-    --text-primary: #111111;
-    --text-secondary: #B8B8B8;
-    --bg-secondary: #B8B8B8;
-    --border-color: #B8B8B8;
-    --middle-disabled: #707070;
-    --system-ui: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --radius-main: 10px;
-    --nav-width: 260px;
-    --nav-collapsed: 78px;
-}
-
 * {
     margin: 0;
     padding: 0;
@@ -20,7 +6,7 @@
 }
 
 body {
-  background: var(--bg-body);
+    background: var(--bg-body);
 }
 
 .body-container {
@@ -56,15 +42,4 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    
-}
-
-[data-theme="dark"] {
-    --bg-body: #111111;
-    --bg-section: #282828;
-    --text-primary: #DADBE6;
-    --text-secondary: #B8B8B8;
-    --bg-secondary: #B8B8B8;
-    --border-color: #B8B8B8;
-    color: var(--text-primary);
 }

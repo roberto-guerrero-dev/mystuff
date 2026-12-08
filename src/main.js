@@ -1,12 +1,20 @@
-import './style.css'
-import {routes} from './router/routes.js';
-import { Router } from './router';
-import Navbar from './components/Navbar/Navbar.js';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/components/sidebar.css';
+
+import { routes } from './routes.js';
+import { Router } from './core/Router.js';
+import { initDataApi, hydrateComponents } from './core/dataApi.js';
+import { Navbar } from './components/Navbar.js';
+
+initDataApi();
+
+const navbarEl = document.querySelector('#navbar-app');
+if (navbarEl) {
+    Navbar.getOrCreateInstance(navbarEl, { routes });
+}
+
+hydrateComponents(document);
 
 const root = document.querySelector('#app');
-
-const router = new Router(routes, root);
-
-const navbar = new Navbar("#navbar-app", routes);
-navbar.render();
-console.log(navbar);
+new Router(routes, root);

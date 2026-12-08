@@ -1,0 +1,21 @@
+<section class="view dashboard-view">
+    <header class="view-header">
+        <p class="date-badge" data-bind="today"></p>
+        <h1>Mi Bitácora Personal</h1>
+        <p class="subtitle">Enfoque, disciplina y orden para hoy.</p>
+    </header>
+
+    <div class="metrics-grid">
+        <article class="card">
+            <h3>Check-in Diario</h3>
+            <p data-bind="checkInStatus"></p>
+            <a href="/checkin" data-link class="btn btn-primary" data-bind="checkInActionLabel"></a>
+        </article>
+
+        <article class="card">
+            <h3>Hábitos de Hoy</h3>
+            <p data-bind="habitsSummary"></p>
+            <a href="/habitos" data-link class="btn btn-primary">Gestionar hábitos</a>
+        </article>
+    </div>
+</section>

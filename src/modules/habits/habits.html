@@ -1,0 +1,33 @@
+<section class="view habits-view">
+    <header class="view-header">
+        <h1>Hábitos y Disciplina</h1>
+        <p class="subtitle">Registra y da seguimiento a tus hábitos diarios.</p>
+    </header>
+
+    <form data-habit-form>
+        <input
+            type="text"
+            name="habitName"
+            placeholder="Nuevo hábito..."
+            autocomplete="off"
+            required
+        />
+        <button type="submit">Agregar</button>
+    </form>
+
+    <p data-bind="summary"></p>
+
+    <ul data-slot="habit-list"></ul>
+
+    <a href="/" data-link>← Volver al inicio</a>
+
+    <template id="habit-item-template">
+        <li data-habit-id="">
+            <label>
+                <input type="checkbox" data-action="toggle" />
+                <span data-field="name"></span>
+            </label>
+            <button type="button" data-action="delete" aria-label="Eliminar hábito">Eliminar</button>
+        </li>
+    </template>
+</section>
